@@ -69,7 +69,7 @@ To configure via Github repository:
 6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
 7. Set up [events processing](#setting-up-events-processing).
 8. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
-9. [Test the payment process](#test_the_payment_process).
+9. [Test the payment process](#test-the-payment-process).
 
 
 ## Testing the payment process
