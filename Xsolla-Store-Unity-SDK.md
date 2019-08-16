@@ -1,5 +1,5 @@
 
-Xsolla Store Unity SDK is used to integrate [Xsolla Store API](https://github.com/xsolla/store-unity-sdk/wiki/Xsolla-Store-Unity-SDK) methods with apps based on [Unity](https://unity.com/).
+Xsolla Store Unity SDK is used to integrate [Xsolla Store API](http://store-api.xsolla.com/) methods with apps based on [Unity](https://unity.com/).
 
 Before using the asset, you need to set up Store and Login in your Publisher Account.
 For the integration you will need **Project ID**, shown in Project settings >Project ID and **Login ID**, shown in Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
