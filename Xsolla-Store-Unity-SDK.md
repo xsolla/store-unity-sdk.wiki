@@ -167,15 +167,39 @@ Call the **BuyItem** method to initiate a quick purchase of the specified virtua
 
 ### Cart purchase
 
-Call the BuyCart method to initiate a purchase of all items in the cart.
+Call the **BuyCart** method to initiate a purchase of all items in the cart.
 
 | Parameter name  | Type | Description |
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
-| itemId **Required**| string | Identifier of the item to be purchased.|
+| cartId **Required**| string | Identifier of the cart the content of which should be purchased.|
 | onSuccess **Required**| Action<PurchaseData>| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of a virtual item. See **Error** description for more details.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of the cart content. See **Error** description for more details.|
 | purchaseParams **Optional**| purchaseParams | Extra parameters allowing to specify a currency, locale and country of the purchase.|
+
+### Checking order status
+
+Call the **CheckOrderStatus** method to check if the purchase has already been processed.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| orderId **Required**| int | Identifier of the order to be verified.|
+| onSuccess **Required**| Action<OrderStatus> | Callback triggered when the request for checking the order status is successfully completed.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of the cart content. See **Error** description for more details.|
+
+### Getting Inventory Items
+Call the **GetInventoryItems** method to obtain the full list of virtual items added to your inventory. Provide logic for processing parameters in **onSuccess** callback.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Identifier of the project from Publisher Account.|
+| onSuccess **Required**| Action<InventoryItems> | Callback triggered when the request for getting the list of virtual items is successfully completed. It sends the **StoreItems** object with the corresponding data.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the request for the list of virtual items. See **Error** description for more details.|
+
+
+
+
 
 
 
