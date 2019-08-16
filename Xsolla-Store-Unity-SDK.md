@@ -51,7 +51,7 @@ To configure via Unity Asset Store:
 1. Download the asset from [Unity Assets Store](https://assetstore.unity.com/packages/tools/integration/xsolla-login-sdk-145141).
 2. Go to your **Unity project > Windows > Asset Store** and search for **Xsolla Store Unity SDK** there.
 3. **Download** the plugin and **Import** it to your project.
-4. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Project ID**, shown in Publisher Account > Project settings > Project ID and **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier format.
+4. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Project ID**, shown in Publisher Account > Project settings > Project ID and **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 5. Launch the scene of the game. 
 6. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
 7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
@@ -77,7 +77,9 @@ To configure via Github repository:
 
 After a successful configuration of a plugin you can test the payment process at your Store.
 By default all payments are in the sandbox mode and you can use a test bank card to simulate a successful payment process.
+
 [List of bank cards to be used for testing](https://developers.xsolla.com/api/v2/pay-station/#api_payment_ui_test_cards)
+
 To test the payment process by making real payments, be sure that you have a signed contract with Xsolla and removed the tick from the **sandbox mode** checkbox.
 
 ## Setting up SDK Methods
