@@ -1,9 +1,9 @@
 # Xsolla Store Unity SDK
 
-Xsolla Store Unity SDK is used to integrate [Xsolla Store API](https://developers.xsolla.com/api/v2/store/) methods with apps based on [Unity](https://unity.com/).
+Xsolla Store Unity SDK is used to integrate [Xsolla Store API](https://github.com/xsolla/store-unity-sdk/wiki/Xsolla-Store-Unity-SDK) methods with apps based on [Unity](https://unity.com/).
 
 Before using the asset, you need to set up Store and Login in your Publisher Account.
-For the integration you will need **Project ID**, shown in Project settings >Project ID and **Login ID**, shown in Login settings > Login ID in the UUID format.
+For the integration you will need **Project ID**, shown in Project settings >Project ID and **Login ID**, shown in Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 
 
 The solution works for:
@@ -64,7 +64,7 @@ To configure via Github repository:
 
 1. **Clone** or **Download** **Xsolla Store Unity Asset** repository on Github.
 2. Add a folder with **Xsolla Store Unity Asset** to your Unity project.
-3. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier format.
+3. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 4. Launch the scene of the game. 
 5. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
 6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
@@ -73,18 +73,18 @@ To configure via Github repository:
 9. [Test the payment process](#test_the_payment_process).
 
 
-##Testing the payment process
+## Testing the payment process
 
 After a successful configuration of a plugin you can test the payment process at your Store.
 By default all payments are in the sandbox mode and you can use a test bank card to simulate a successful payment process.
 [List of bank cards to be used for testing](https://developers.xsolla.com/api/v2/pay-station/#api_payment_ui_test_cards)
 To test the payment process by making real payments, be sure that you have a signed contract with Xsolla and removed the tick from the **sandbox mode** checkbox.
 
-##Setting up SDK Methods
+## Setting up SDK Methods
 
 SDK methods can be accessed via the **Instance** property of the **XsollaStore** class which implements singleton pattern.
 
-###Getting Items List
+### Getting Items List
 Call the **GetListOfItems** method to obtain the full list of virtual items added to your Store. Provide logic for processing parameters received in the **onSuccess** callback.
 
 | Parameter name  | Type | Description |
@@ -93,7 +93,43 @@ Call the **GetListOfItems** method to obtain the full list of virtual items adde
 | onSuccess **Required**| Action<StoreItems> | Callback triggered when the request for getting a list of virtual items is successfully completed. It sends the **StoreItems** object with the corresponding data.|
 | onError **Optional**| Action<Error> | Callback triggered if an error occurs during the request for a list of virtual items. See **Error** description for more details.|
 
-###Creating Cart
+### Creating Cart
 Call the **CreateNewCart** method to create a new cart for virtual items to be purchased. As a result, you will receive an identifier of the newly created cart which will be used later for adding/removing items.
 
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| onSuccess **Required**| Action<StoreItems> | Callback triggered when the request for creating a new cart is successfully completed. It sends the **Cart **object which contains a unique identifier within the project.|
+| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the request for a list of virtual items. See **Error** description for more details.|
 
+
+### Adding Item To Cart
+Call the **AddItemToCart** method to add a certain virtual item to the cart or change its current quantity. It can be used for both increasing and decreasing number of items in the cart.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| cartId **Required**| string | Identifier of the cart in which the item is added/updated.|
+| itemSku **Required**| string | Identifier of the item which is added/updated in the specified cart.|
+| quantity **Required**| int | New quantity value of the item that is added/updated in the cart.|
+| onSuccess **Optional**| Action | Callback triggered when the request for adding the virtual item to the cart or updating its quantity is successfully completed.|
+| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the adding of the virtual item to the cart or updating its quantity. See **Error** description for more details.|
+
+Note that the system allows you to set an item quantity equal to zero. In this case the item **will be added to the receipt** of your purchase. To prevent it from happening, check that there are no products with the quantity equal to zero in the cart.
+
+### Removing Item From Cart
+
+Call the **RemoveItemFromCart** method to remove a virtual item from the cart.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| cartId **Required**| string | Identifier of the cart in which the item is added/updated.|
+| itemSku **Required**| string | Identifier of the item which is added/updated in the specified cart.|
+| onSuccess **Optional**| Action | Callback triggered when the request for removing the virtual item from the cart is successfully completed.|
+| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the removing of the virtual item from the cart. See **Error** description for more details.|
+
+
+### Getting Cart Items List
+
+Call the** GetCartItems **method to obtain the full list of virtual items stored in the specified cart. Provide logic for processing parameters received in **onSuccess** callback.
