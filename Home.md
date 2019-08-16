@@ -35,3 +35,4 @@ To configure via Github repository:
 5. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
 6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
 7. Set up [events processing](#setting-up-events-processing).
+
