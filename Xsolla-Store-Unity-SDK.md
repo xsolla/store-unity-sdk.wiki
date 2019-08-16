@@ -1,4 +1,3 @@
-# Xsolla Store Unity SDK
 
 Xsolla Store Unity SDK is used to integrate [Xsolla Store API](https://github.com/xsolla/store-unity-sdk/wiki/Xsolla-Store-Unity-SDK) methods with apps based on [Unity](https://unity.com/).
 
