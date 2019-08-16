@@ -2,7 +2,6 @@
 
 Xsolla Login Unity SDK is used to integrate [Xsolla Login API](https://developers.xsolla.com/api/v2/login/) methods with apps based on [Unity](https://unity.com/).
 
-Login Unity SDK is used to integrate Xsolla Login API methods with apps based on Unity.
 Main features:
 * Sign-in via login and password
 * Signup
