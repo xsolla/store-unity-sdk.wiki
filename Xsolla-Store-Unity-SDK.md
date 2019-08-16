@@ -23,7 +23,7 @@ To integrate Store Unity SDK:
          5. Image.
     4. Turn on group display in Store.
 2.  Download the asset from **Unity Assets Store** or **Github**.
-3.  [Set up](#installing_and_Setting_up_the_Plugin) the asset for your Unity project.
+3.  [Set up](#installing-and-Setting-up-the-Plugin) the asset for your Unity project.
 
 
 ## Demo
@@ -57,7 +57,7 @@ To configure via Unity Asset Store:
 7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
 8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting_up_SDK_methods).
 9. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
-10. [Test the payment process](#test_the_payment_process).
+10. [Test the payment process](#test-the-payment-process).
 
 
 To configure via Github repository:
@@ -134,4 +134,49 @@ Call the **RemoveItemFromCart** method to remove a virtual item from the cart.
 
 ### Getting Cart Items List
 
-Call the** GetCartItems **method to obtain the full list of virtual items stored in the specified cart. Provide logic for processing parameters received in **onSuccess** callback.
+Call the **GetCartItems** method to obtain the full list of virtual items stored in the specified cart. Provide logic for processing parameters received in **onSuccess** callback.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| cartId **Required**| string | Identifier of the cart to get the content of.|
+| onSuccess **Required**| Action<CartItems>| Callback triggered when the request for getting a list of virtual items from the cart is successfully completed. It sends the **CartItems** object with the corresponding data.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the getting of the list of virtual items from the cart. See **Error** description for more details.|
+
+### Clearing Cart
+
+Call the **ClearCart** method to remove all the content of the specified cart.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| cartId **Required**| string | Identifier of the cart to get the content of.|
+| onSuccess **Optional**| Action | Callback triggered when the request for clearing the cart is successfully completed.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the clearing of the cart. See **Error** description for more details.|
+
+### Item purchase
+Call the **BuyItem** method to initiate a quick purchase of the specified virtual item without adding it to the cart. 
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| itemId **Required**| string | Identifier of the item to be purchased.|
+| onSuccess **Required**| Action<PurchaseData>| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of a virtual item. See **Error** description for more details.|
+| purchaseParams **Optional**| purchaseParams | Extra parameters allowing to specify a currency, locale and country of the purchase.|
+
+### Cart purchase
+
+Call the BuyCart method to initiate a purchase of all items in the cart.
+
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| itemId **Required**| string | Identifier of the item to be purchased.|
+| onSuccess **Required**| Action<PurchaseData>| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
+| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of a virtual item. See **Error** description for more details.|
+| purchaseParams **Optional**| purchaseParams | Extra parameters allowing to specify a currency, locale and country of the purchase.|
+
+
+
+
