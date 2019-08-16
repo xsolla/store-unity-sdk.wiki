@@ -87,7 +87,13 @@ SDK methods can be accessed via the **Instance** property of the **XsollaStore**
 ###Getting Items List
 Call the **GetListOfItems** method to obtain the full list of virtual items added to your Store. Provide logic for processing parameters received in the **onSuccess** callback.
 
+| Parameter name  | Type | Description |
+| :--- | :--- | :--- |
+| projectId **Required**| string | Project ID from your Publisher Account.|
+| onSuccess **Required**| Action<StoreItems> | Callback triggered when the request for getting a list of virtual items is successfully completed. It sends the **StoreItems** object with the corresponding data.|
+| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the request for a list of virtual items. See **Error** description for more details.|
 
-
+###Creating Cart
+Call the **CreateNewCart** method to create a new cart for virtual items to be purchased. As a result, you will receive an identifier of the newly created cart which will be used later for adding/removing items.
 
 
