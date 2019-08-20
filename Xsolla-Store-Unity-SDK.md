@@ -100,7 +100,7 @@ Call the **CreateNewCart** method to create a new cart for virtual items to be p
 | Parameter name  | Type | Description |
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
-| onSuccess **Required**| Action<StoreItems> | Callback triggered when the request for creating a new cart is successfully completed. It sends the **Cart **object which contains a unique identifier within the project.|
+| onSuccess **Required**| Action<StoreItems> | Callback triggered when the request for creating a new cart is successfully completed. It sends the **Cart** object which contains a unique identifier within the project.|
 | onError **Optional**| Action<Error> | Callback triggered if an error occurs during the request for a list of virtual items. See **Error** description for more details.|
 
 
