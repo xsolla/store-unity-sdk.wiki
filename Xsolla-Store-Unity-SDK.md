@@ -54,7 +54,7 @@ To configure via Unity Asset Store:
 5. Launch the scene of the game. 
 6. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
 7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
-8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting_up_SDK_methods).
+8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
 9. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
 10. [Test the payment process](#test-the-payment-process).
 
@@ -67,7 +67,7 @@ To configure via Github repository:
 4. Launch the scene of the game. 
 5. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
 6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
-7. Set up [events processing](#setting-up-events-processing).
+7. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
 8. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
 9. [Test the payment process](#test-the-payment-process).
 
@@ -100,8 +100,13 @@ Call the **CreateNewCart** method to create a new cart for virtual items to be p
 | Parameter name  | Type | Description |
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
-| onSuccess **Required**| Action<StoreItems> | Callback triggered when the request for creating a new cart is successfully completed. It sends the **Cart** object which contains a unique identifier within the project.|
-| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the request for a list of virtual items. See **Error** description for more details.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Required**| Callback triggered when the request for creating a new cart is successfully completed. It sends the **Cart** object which contains a unique identifier within the project.|
+| onError **Optional**| Callback triggered if an error occurs during the request for a list of virtual items. See **Error** description for more details.|
 
 
 ### Adding Item To Cart
@@ -113,8 +118,13 @@ Call the **AddItemToCart** method to add a certain virtual item to the cart or c
 | cartId **Required**| string | Identifier of the cart in which the item is added/updated.|
 | itemSku **Required**| string | Identifier of the item which is added/updated in the specified cart.|
 | quantity **Required**| int | New quantity value of the item that is added/updated in the cart.|
-| onSuccess **Optional**| Action | Callback triggered when the request for adding the virtual item to the cart or updating its quantity is successfully completed.|
-| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the adding of the virtual item to the cart or updating its quantity. See **Error** description for more details.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Optional**| Callback triggered when the request for adding the virtual item to the cart or updating its quantity is successfully completed.|
+| onError **Optional**|  Callback triggered if an error occurs during the adding of the virtual item to the cart or updating its quantity. See **Error** description for more details.|
 
 Note that the system allows you to set an item quantity equal to zero. In this case the item **will be added to the receipt** of your purchase. To prevent it from happening, check that there are no products with the quantity equal to zero in the cart.
 
@@ -127,8 +137,13 @@ Call the **RemoveItemFromCart** method to remove a virtual item from the cart.
 | projectId **Required**| string | Project ID from your Publisher Account.|
 | cartId **Required**| string | Identifier of the cart in which the item is added/updated.|
 | itemSku **Required**| string | Identifier of the item which is added/updated in the specified cart.|
-| onSuccess **Optional**| Action | Callback triggered when the request for removing the virtual item from the cart is successfully completed.|
-| onError **Optional**| Action<Error> | Callback triggered if an error occurs during the removing of the virtual item from the cart. See **Error** description for more details.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Optional**| Callback triggered when the request for removing the virtual item from the cart is successfully completed.|
+| onError **Optional**| Callback triggered if an error occurs during the removing of the virtual item from the cart. See **Error** description for more details.|
 
 
 ### Getting Cart Items List
@@ -139,8 +154,13 @@ Call the **GetCartItems** method to obtain the full list of virtual items stored
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
 | cartId **Required**| string | Identifier of the cart to get the content of.|
-| onSuccess **Required**| Action<CartItems>| Callback triggered when the request for getting a list of virtual items from the cart is successfully completed. It sends the **CartItems** object with the corresponding data.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the getting of the list of virtual items from the cart. See **Error** description for more details.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Required**| Callback triggered when the request for getting a list of virtual items from the cart is successfully completed. It sends the **CartItems** object with the corresponding data.|
+| onError **Optional**| Callback triggered when an error occurs during the getting of the list of virtual items from the cart. See **Error** description for more details.|
 
 ### Clearing Cart
 
@@ -150,8 +170,13 @@ Call the **ClearCart** method to remove all the content of the specified cart.
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
 | cartId **Required**| string | Identifier of the cart to get the content of.|
-| onSuccess **Optional**| Action | Callback triggered when the request for clearing the cart is successfully completed.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the clearing of the cart. See **Error** description for more details.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Optional**| Callback triggered when the request for clearing the cart is successfully completed.|
+| onError **Optional**| Callback triggered when an error occurs during the clearing of the cart. See **Error** description for more details.|
 
 ### Item purchase
 Call the **BuyItem** method to initiate a quick purchase of the specified virtual item without adding it to the cart. 
@@ -160,9 +185,15 @@ Call the **BuyItem** method to initiate a quick purchase of the specified virtua
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
 | itemId **Required**| string | Identifier of the item to be purchased.|
-| onSuccess **Required**| Action<PurchaseData>| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of a virtual item. See **Error** description for more details.|
 | purchaseParams **Optional**| purchaseParams | Extra parameters allowing to specify a currency, locale and country of the purchase.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Required**| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
+| onError **Optional**| Callback triggered when an error occurs during the purchase of a virtual item. See **Error** description for more details.|
+
 
 ### Cart purchase
 
@@ -172,9 +203,15 @@ Call the **BuyCart** method to initiate a purchase of all items in the cart.
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
 | cartId **Required**| string | Identifier of the cart the content of which should be purchased.|
-| onSuccess **Required**| Action<PurchaseData>| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of the cart content. See **Error** description for more details.|
 | purchaseParams **Optional**| purchaseParams | Extra parameters allowing to specify a currency, locale and country of the purchase.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Required**| Callback triggered after the initiation of the purchase. It receives the **PurchaseData** object with the order identifier. Order ID can be used to track its status.|
+| onError **Optional**| Callback triggered when an error occurs during the purchase of the cart content. See **Error** description for more details.|
+
 
 ### Checking order status
 
@@ -184,8 +221,14 @@ Call the **CheckOrderStatus** method to check if the purchase has already been p
 | :--- | :--- | :--- |
 | projectId **Required**| string | Project ID from your Publisher Account.|
 | orderId **Required**| int | Identifier of the order to be verified.|
-| onSuccess **Required**| Action<OrderStatus> | Callback triggered when the request for checking the order status is successfully completed.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the purchase of the cart content. See **Error** description for more details.|
+
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Required**| Callback triggered when the request for checking the order status is successfully completed.|
+| onError **Optional**| Callback triggered when an error occurs during the purchase of the cart content. See **Error** description for more details.|
 
 ### Getting Inventory Items
 Call the **GetInventoryItems** method to obtain the full list of virtual items added to your inventory. Provide logic for processing parameters in **onSuccess** callback.
@@ -193,8 +236,13 @@ Call the **GetInventoryItems** method to obtain the full list of virtual items a
 | Parameter name  | Type | Description |
 | :--- | :--- | :--- |
 | projectId **Required**| string | Identifier of the project from Publisher Account.|
-| onSuccess **Required**| Action<InventoryItems> | Callback triggered when the request for getting the list of virtual items is successfully completed. It sends the **StoreItems** object with the corresponding data.|
-| onError **Optional**| Action<Error> | Callback triggered when an error occurs during the request for the list of virtual items. See **Error** description for more details.|
+
+Set up events processing:
+
+| Event name  | Description |
+| :--- | :--- |
+| onSuccess **Required**| Callback triggered when the request for getting the list of virtual items is successfully completed. It sends the **StoreItems** object with the corresponding data.|
+| onError **Optional**| Callback triggered when an error occurs during the request for the list of virtual items. See **Error** description for more details.|
 
 
 
