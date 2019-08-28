@@ -90,7 +90,7 @@ Call the **GetListOfItems** method to obtain the full list of virtual items adde
 
 | Parameter name  | Type | Description |
 | :--- | :--- | :--- |
-| style="width: 30%" | projectId **Required**| string | Project ID from your Publisher Account.|
+| projectId **Required**| string | Project ID from your Publisher Account.|
 
 Set up events processing:
 
