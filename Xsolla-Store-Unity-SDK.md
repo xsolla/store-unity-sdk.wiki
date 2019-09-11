@@ -52,7 +52,7 @@ To configure via Unity Asset Store:
 3. **Download** the plugin and **Import** it to your project.
 4. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Project ID**, shown in Publisher Account > Project settings > Project ID and **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 5. Launch the scene of the game. 
-6. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
+6. Use [JWT validation](https://github.com/xsolla/store-unity-sdk/wiki/Xsolla-Login-Unity-SDK#jwt-validation) to make authentication more secure (optional).
 7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
 8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
 9. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
