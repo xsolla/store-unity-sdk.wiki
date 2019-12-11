@@ -56,7 +56,7 @@ To configure via Unity Asset Store:
 7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
 8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
 9. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
-10. [Test the payment process](#test-the-payment-process).
+10. [Test the payment process](#testing-the-payment-process).
 
 
 To configure via Github repository:
