@@ -50,26 +50,28 @@ To configure via Unity Asset Store:
 1. Download the asset from [Unity Assets Store](https://assetstore.unity.com/packages/tools/integration/xsolla-login-sdk-145141).
 2. Go to your **Unity project > Windows > Asset Store** and search for **Xsolla Store Unity SDK** there.
 3. **Download** the plugin and **Import** it to your project.
-4. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Project ID**, shown in Publisher Account > Project settings > Project ID and **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
-5. Launch the scene of the game. 
-6. Use [JWT validation](https://github.com/xsolla/store-unity-sdk/wiki/Xsolla-Login-Unity-SDK#jwt-validation) to make authentication more secure (optional).
-7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
-8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
-9. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
-10. [Test the payment process](#testing-the-payment-process).
+4. Go to **File > Build settings** and press **Add Open Scenes** button
+5. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Project ID**, shown in Publisher Account > Project settings > Project ID and **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
+6. Launch the scene of the game. 
+7. Use [JWT validation](https://github.com/xsolla/store-unity-sdk/wiki/Xsolla-Login-Unity-SDK#jwt-validation) to make authentication more secure (optional).
+8. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
+9. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
+10. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
+11. [Test the payment process](#testing-the-payment-process).
 
 
 To configure via Github repository:
 
 1. **Clone** or **Download** **Xsolla Store Unity Asset** repository on Github.
 2. Add a folder with **Xsolla Store Unity Asset** to your Unity project.
-3. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
-4. Launch the scene of the game. 
-5. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
-6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
-7. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
-8. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
-9. [Test the payment process](#test-the-payment-process).
+3. Go to **File > Build settings** and press **Add Open Scenes** button
+4. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
+5. Launch the scene of the game. 
+6. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
+7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
+8. Set up [events processing](#setting-up-events-processing) and [SDK methods](#setting-up-SDK-methods).
+9. Go to **Asset > Xsolla > Demo > Login Demo > Scenes > Login**  and create a new user. The user’s email must match the Owner’s email at **Publisher Account > Company settings > Users**. Check for confirmation email.
+10. [Test the payment process](#test-the-payment-process).
 
 
 ## Testing the payment process
