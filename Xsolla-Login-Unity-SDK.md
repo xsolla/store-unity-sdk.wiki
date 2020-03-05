@@ -43,9 +43,8 @@ To configure via Unity Asset Store:
 3. **Download** the plugin and **Import** it to your project.
 4. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 5. Launch the scene of the game. 
-6. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
-7. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
-8. Set up [events processing](#setting-up-events-processing).
+6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
+7. Set up [events processing](#setting-up-events-processing).
 
 To configure via Github repository:
 
@@ -53,9 +52,8 @@ To configure via Github repository:
 2. Add a folder with **Xsolla Store Unity Asset** to your Unity project.
 3. Go to **Windows > Xsolla > Edit Settings >Inspector** and fill in the **Login ID**, shown in Publisher Account > Login settings > Login ID in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 4. Launch the scene of the game. 
-5. Use [JWT validation](#jwt-validation) to make authentication more secure (optional).
-6. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
-7. Set up [events processing](#setting-up-events-processing).
+5. Design the user interface following the [tutorials](https://unity3d.com/ru/learn/tutorials/s/user-interface-ui).
+6. Set up [events processing](#setting-up-events-processing).
 
 | Field  | Description |
 | :--- | :--- |
@@ -63,33 +61,6 @@ To configure via Github repository:
 | JWT validation | Whether the JWT will be validated on your side. |
 | JWT validation URL | Server URL to validate the JWT on your side. **Required if the JWT validation box is ticked.** |
 | Callback URL | URL to redirect the user to after registration/authentication/password reset. Must be identical to **Callback URL** specified in Publisher Account in Login settings. **Required if there are several Callback URLs.** |
-
-## JWT Validation
-
-A [JWT](https://jwt.io/introduction/) is generated for each successfully authenticated user. This value is signed by the secret key encrypted according to the SHA-256 algorithm. You can set up JWT validation using Firebase. Follow the instructions below:
-1. Create the [Firebase](https://firebase.google.com/) project.
-2. Install [Node.JS](https://nodejs.org/en/).
-3. Install the **firebase-tools** package:
-```
-$ npm install -g firebase-tools
-```
-4. Open console, go to the Unity project > **Assets > Xsolla > TokenVerificator** and run the following command: 
-```
-$ firebase login
-```
-5. Specify your Firebase authentication data in a browser.
-6. Go to the Unity project > **Assets > Xsolla > TokenVerificator**, open the *.firebaserc* file, and check that the Firebase Project ID is correct. **Note:** If you could not find the *.firebaserc* file, set up the display of hidden files on your PC.
-7. Go to the Unity project > **Assets > Xsolla > TokenVerificator > functions**.
-    1. Open the *config.json* file and paste your secret key. You can find it in your **Publisher Account > Login settings > General settings**.  
-    2. Install the xsolla-jwt script to the Firebase project:
-    ```
-    $ npm install
-    $ npm run deploy
-    ```
-    3. Copy the URL from the console.
-9. Open *XsollaAuthentication.prefab* in **Inspector** and paste the copied URL to the **JWT validation URL** field.
-
-**Note:** Login SDK automatically validates and updates the JWT value on the Xsolla’s server. 
 
 ## Setting up Events Processing
 
