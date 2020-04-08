@@ -1,5 +1,5 @@
 ## Сontents
-- [Main Info](#main-info)
+- [Overview](#Overview)
 - [Integration](#integration)
 - [Demo](#demo)
 - [Installing the Plugin](#installing-the-plugin)
@@ -7,7 +7,7 @@
 - [Setting up Events Processing and SDK Methods](#setting-up-events-processing-and-sdk-methods)
 - [Testing the Payment Process](#testing-the-payment-process)
 
-## Main Info
+## Overview
 Xsolla Store Unity SDK is used to integrate [Xsolla Store API](https://developers.xsolla.com/store-api/) methods with apps based on [Unity](https://unity.com/).
 
 
