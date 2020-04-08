@@ -1,5 +1,5 @@
 ## Contents
-- [Main Info](#main-info)
+- [Overview](#Overview)
 - [Integration](#integration)
 - [Demo](#demo)
 - [Installing the Plugin](#installing-the-plugin)
@@ -7,7 +7,7 @@
 - [Setting up Events Processing and SDK Methods](#setting-up-events-processing-and-sdk-methods)
 
 
-## Main Info
+## Overview
 Xsolla Login Unity SDK is used to integrate [Xsolla Login API](https://developers.xsolla.com/api/v2/login/) methods with apps based on [Unity](https://unity.com/).
 
 Main features:
