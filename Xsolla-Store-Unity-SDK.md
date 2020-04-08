@@ -96,6 +96,7 @@ Store Unity SDK provides following groups of methods:
 *  [Cart operation](#Cart-Operation)
 *  [Inventory management](#Inventory-management)
 *  [Payment Methods](#Payment-Methods)
+*  [Virtual Currencies](#Virtual-Currencies)
 
 
 ### Catalog Formation
@@ -310,6 +311,64 @@ Set up events processing:
 </details>
 
 
+
+
+### Inventory Management
+
+
+<details>
+<summary><strong>Getting Inventory Items</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/store-api/inventory-client/get-user-inventory): `Get the current user's inventory`.
+
+
+Call the “GetInventoryItems” method to obtain the full list of virtual items added to your inventory. Provide logic for processing parameters in the onSuccess callback.
+
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
+
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Callback triggered when the request for getting the list of virtual items is successfully completed. It sends the InventoryItems object with the corresponding data.|
+|onError<br>**Optional**|Callback triggered when an error occurs during the request for the list of virtual items. See the error description for more details.|
+
+</details>
+
+
+<details>
+<summary><strong>Consume Inventory Item</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/store-api/inventory-client/consume-item/): `Consume item`.
+
+
+Call the “ConsumeInventoryItem” method to consume an item from the player inventory. Provide logic for processing parameters in the onSuccess callback.
+
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|item<br>**Required**|ConsumeItem|Item for consuming.|
+
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Callback triggered when the request for item consume is successfully completed.|
+|onError<br>**Optional**|Callback triggered when an error occurs during the request for item consume. See the error description for more details.|
+
+Note that StoreAPI allows you to consume only one item now (quantity = 1). If you want to consume more than one item, you must call this method several times.
+
+</details>
+
+### Payment Methods
+
 <details>
 <summary><strong>Item Purchase</strong></summary>
 
@@ -388,64 +447,6 @@ Set up events processing:
 
 </details>
 
-### Inventory Management
-
-
-<details>
-<summary><strong>Getting Inventory Items</strong></summary>
-
-Method name in [Documentation](https://developers.xsolla.com/store-api/inventory-client/get-user-inventory): `Get the current user's inventory`.
-
-
-Call the “GetInventoryItems” method to obtain the full list of virtual items added to your inventory. Provide logic for processing parameters in the onSuccess callback.
-
-
-|Parameter name|Type|Description|
-|:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
-|locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
-
-
-Set up events processing:
-
-|Event name|Description|
-|:-------------|:-------------|
-|onSuccess<br>**Required**|Callback triggered when the request for getting the list of virtual items is successfully completed. It sends the InventoryItems object with the corresponding data.|
-|onError<br>**Optional**|Callback triggered when an error occurs during the request for the list of virtual items. See the error description for more details.|
-
-</details>
-
-
-<details>
-<summary><strong>Consume Inventory Item</strong></summary>
-
-Method name in [Documentation](https://developers.xsolla.com/store-api/inventory-client/consume-item/): `Consume item`.
-
-
-Call the “ConsumeInventoryItem” method to consume an item from the player inventory. Provide logic for processing parameters in the onSuccess callback.
-
-
-|Parameter name|Type|Description|
-|:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
-|item<br>**Required**|ConsumeItem|Item for consuming.|
-
-
-Set up events processing:
-
-|Event name|Description|
-|:-------------|:-------------|
-|onSuccess<br>**Required**|Callback triggered when the request for item consume is successfully completed.|
-|onError<br>**Optional**|Callback triggered when an error occurs during the request for item consume. See the error description for more details.|
-
-Note that StoreAPI allows you to consume only one item now (quantity = 1). If you want to consume more than one item, you must call this method several times.
-
-</details>
-
-### Payment Methods
-
-
-
 <details>
 <summary><strong>Checking Order Status</strong></summary>
 
@@ -471,7 +472,7 @@ Set up events processing:
 </details>
 
 
-
+### Virtual Currencies
 <details>
 <summary><strong>Getting Virtual Currencies </strong></summary>
 
@@ -546,6 +547,7 @@ Set up events processing:
 
 
 </details>
+
 
 
 ## Testing the Payment Process
