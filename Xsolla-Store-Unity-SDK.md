@@ -1,4 +1,4 @@
-## Сontents:
+## Сontents
 - [Main Info](#main-info)
 - [Integration](#integration)
 - [Demo](#demo)
