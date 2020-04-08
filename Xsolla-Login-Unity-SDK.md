@@ -205,7 +205,7 @@ Set up events processing:
 </details>
 
 
-### User’s Attribute
+### User’s Attributes
 
 <details>
 <summary><strong>Getting User’s Attributes</strong></summary>
