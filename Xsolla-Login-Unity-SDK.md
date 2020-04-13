@@ -61,7 +61,7 @@ To install the plugin via the Unity Asset Store:
 3. Click **Window> Asset Store** in the main menu.
 4. Log in to the Asset Store using your Unity account details if needed.
 5. In the store search for the [Xsolla in-game Store Unity Asset](https://assetstore.unity.com/packages/tools/integration/xsolla-in-game-store-unity-asset-145141).
-6. Click the **Download** or **Import** button to download the asset.
+6. Click the **Download or Import** button to download the asset.
 
 To install the plugin via Github repository:
 1. **Clone or download** the  Xsolla Store plugin for Unity repository on [Github](https://github.com/xsolla/store-unity-sdk).
