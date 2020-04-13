@@ -85,7 +85,7 @@ To install the plugin via GitHub repository:
 To set up the plugin:
 1. Go to your Unity project.
 2. Go to **Assets > Xsolla > Demo** folder in the Project window.
-3. Click **File > Build settings** on the main menu and click the **Add Open Scenes** button.
+3. Click **File > Build settings** in the main menu and click the **Add Open Scenes** button.
 4. Click **Window > Xsolla > Edit Settings** in the main menu. In the Inspector window, fill in the **Project ID** found in **Publisher Account > Project settings > Project ID** and the **Login ID** found in **Publisher Account > Login settings > Login ID** in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) format.
 5. Launch the scene of the game.
 6. Customize the integration demo settings if needed:
