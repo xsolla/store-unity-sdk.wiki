@@ -47,7 +47,7 @@ To integrate the Store Unity SDK:
 
 The integration demo scenes are available in the **Assets > Xsolla > Demo** folder. You can use the demo scene as an example.
 
-By default, the demo uses the Xsolla **Project ID**and **Login ID** of a pre-set Publisher Account project that has a fully configured store.
+By default, the demo uses the Xsolla **Project ID** and **Login ID** of a pre-set Publisher Account project that has a fully configured store.
 
 Store is available in two demo scenes:
 *   To test the Login and Store modules connected, launch the Login Demo scene from the **Assets > Xsolla > Demo > LoginDemo > Scenes** folder. If the authentication succeeds, the Store Demo scene will be opened for the default user and the user’s pre-configured project.
