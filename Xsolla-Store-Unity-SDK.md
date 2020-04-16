@@ -184,6 +184,7 @@ Set up events processing:
 
 ### Cart Operation
 
+**Note:** Cart only works with items which prices are in real currency.
 
 
 <details>
