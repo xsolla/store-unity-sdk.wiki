@@ -12,11 +12,11 @@ Xsolla Login Unity SDK is used to integrate [Xsolla Login API](https://developer
 
 Main features:
 *   authentication via login and password
-*   sign up
+*   signup
 *   email confirmation
 *   password reset
 *   sign-in via Steam session_ticket
-*   Cross-platform account linking. To enable this feature, please email the Xsolla integration team ([integration@xsolla.com](mailto:integration@xsolla.com)).
+*   cross-platform account linking. To enable this feature, please email the Xsolla integration team ([integration@xsolla.com](mailto:integration@xsolla.com)).
 
 The solution is used for:
 *   storing user data on the Xsolla's side
@@ -58,13 +58,13 @@ Xsolla Login Unity SDK is available via the [Unity Asset Store](https://assetsto
 To install the plugin via the Unity Asset Store:
 1. Open the Unity Editor.
 2. Enter an existing project (or create a new one).
-3. Click **Window> Asset Store** in the main menu.
+3. Click **Window > Asset Store** in the main menu.
 4. Log in to the Asset Store using your Unity account details if needed.
 5. In the store search for the [Xsolla in-game Store Unity Asset](https://assetstore.unity.com/packages/tools/integration/xsolla-in-game-store-unity-asset-145141).
 6. Click the **Download or Import** button to download the asset.
 
 To install the plugin via Github repository:
-1. **Clone or download** the  Xsolla Store plugin for Unity repository on [Github](https://github.com/xsolla/store-unity-sdk).
+1. Click **Clone or download** the  Xsolla Store plugin for Unity repository on [Github](https://github.com/xsolla/store-unity-sdk).
 2. Add a folder with the Xsolla Store plugin for Unity to your Unity project.
 
 
@@ -86,7 +86,7 @@ To set up the plugin:
 |:-------------------|:-------------|
 |Login ID|**Login ID** in the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier") format from your Publisher Account. **Required**.|
 |Enable proxy?|Whether the proxy server will be used.|
-|Callback URL|URL to redirect the user to after registration/authentication/ password reset. Must be identical to **Callback URL** specified in Publisher Account in **Login settings**.<br>**Note:** Required if there are several Callback URLs.|
+|Callback URL|URL to redirect the user to after registration/authentication/password reset. Must be identical to **Callback URL** specified in Publisher Account in **Login settings**.<br>**Note:** Required if there are several Callback URLs.|
 
 
 
@@ -230,7 +230,7 @@ Call the “GetUserAttributes” method to obtain user attributes.
 |token<br>**Required**|string|JWT from Xsolla Login.|
 |projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |attributeKeys<br>**Required**|List \<string\>|Attributes names list.|
-|userId<br>**Required**|string|Login user id.|
+|userId<br>**Required**|string|Login user ID.|
 
 
 
