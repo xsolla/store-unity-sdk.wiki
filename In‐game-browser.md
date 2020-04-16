@@ -24,7 +24,7 @@ The setting for switching the browser to an external or in-game mode is availabl
 *   No navigating functions: Back, Forward, etc.
 *   The keyboard input sends uppercase symbols only.
 
-##  What happens when you instantiate an in-game browser Prefab
+##  What Happens When You Instantiate an In-Game Browser Prefab
 
 1. A separate thread is launched for an instance of the in-game browser. It makes the Unity application and in-game browser instance work in different threads.
 2. Before starting the in-game browser, starts the fetching procedure — it compares the current and last revisions. If the in-game browser is not installed, the latest revision will be downloaded (the first download file size is 300 MB).
