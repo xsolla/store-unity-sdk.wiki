@@ -10,9 +10,7 @@
 ## Overview
 Xsolla Store Unity SDK is used to integrate [Xsolla Store API](https://developers.xsolla.com/store-api/) methods with apps based on [Unity](https://unity.com/).
 
-
-JsonWebToken login (JWT) or Pay Station access token is used for authentication
-
+Login Json Web Token (JWT) or Pay Station Access Token is used for authentication.
 
 The solution is used for:
 *   managing your in-game store
@@ -51,7 +49,7 @@ By default, the demo uses the Xsolla **Project ID** and **Login ID** of a pre-se
 
 Store is available in two demo scenes:
 *   To test the Login and Store modules connected, launch the Login Demo scene from the **Assets > Xsolla > Demo > LoginDemo > Scenes** folder. If the authentication succeeds, the Store Demo scene will be opened for the default user and the user’s pre-configured project.
-*   To test the Store module only, launch the Store Demo scene from the **Assets > Xsolla > Demo >StoreDemo> Scenes** folder. No registration required to test the Store module.
+*   To test the Store module only, launch the Store Demo scene from the **Assets > Xsolla > Demo > StoreDemo > Scenes** folder. No registration required to test the Store module.
 
 Please note that the correct work of the demo scene is provided for the [latest versions of Unity](https://github.com/xsolla/store-unity-sdk/blob/master/README.md#system-requirements).
 
@@ -169,7 +167,7 @@ Call the “GetGroupItems” method to obtain the full list of items in the spec
 
 |Parameter name|Type|Description|
 |:-------------------|:-----|:-------------|
-|projectId<br>**Required**|Project ID from your Publisher Account.|
+|projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |groupExternalId<br>**Required**|string|Group Code from your Publisher Account.|
 |locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
 |currency<br>**Optional**|string|Currency which the prices are shown in (USD by default). Three-letter currency code per ISO 4217.|
@@ -337,7 +335,7 @@ Call the “GetInventoryItems” method to obtain the full list of virtual items
 
 |Parameter name|Type|Description|
 |:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
 
 
@@ -362,7 +360,7 @@ Call the “ConsumeInventoryItem” method to consume an item from the player in
 
 |Parameter name|Type|Description|
 |:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |item<br>**Required**|ConsumeItem|Item for consuming.|
 
 
@@ -493,7 +491,7 @@ Call the “GetVirtualCurrencyList” method to obtain the full list of virtual 
 
 |Parameter name|Type|Description|
 |:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
 
 Set up events processing:
@@ -518,7 +516,7 @@ Call the “GetVirtualCurrencyBalance” method to obtain a balance of virtual c
 
 |Parameter name|Type|Description|
 |:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
 
 
@@ -543,7 +541,7 @@ Call the “GetVirtualCurrencyPackagesList” method to obtain the full list of 
 
 |Parameter name|Type|Description|
 |:-------------------|:-----|:-------------|
-|projectId<br>**Required**|string|Identifier of the project from Publisher Account.|
+|projectId<br>**Required**|string|Project ID from your Publisher Account.|
 |locale<br>**Optional**|string|Response language (e.g. item name, item description). Two-letter lowercase language code per ISO 639-1.|
 
 
