@@ -41,6 +41,7 @@ To integrate the Login Unity SDK:
 ## Demo
 
 The integration demo is available in the **Assets > Xsolla > Demo > LoginDemo > Scenes** folder. You can use it as an example.
+By default, the demo uses the Xsolla **Login ID** of a pre-set Publisher Account project.
 
 Please note that the correct work of the demo scene is provided for the [latest versions of Unity](https://github.com/xsolla/store-unity-sdk/blob/master/README.md#system-requirements).
 
