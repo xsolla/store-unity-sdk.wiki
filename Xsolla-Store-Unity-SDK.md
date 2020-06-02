@@ -60,6 +60,7 @@ Default values for the Login Demo Scene:
 *   password: xsolla
 *   project ID: 44056
 
+Follow the [[instructions|How-to-Try-Account-Linking-in-Demo]] to try the account linking feature.
 
 ## Installing the Plugin
 
