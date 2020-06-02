@@ -51,7 +51,7 @@ Default values for the Login Demo Scene:
 *   email: support@xsolla.com
 *   password: xsolla
 
-
+Follow the [[instructions|How-to-Try-Account-Linking-in-Demo]] to try the account linking feature.
 ## Installing the Plugin
 
 Xsolla Login Unity SDK is available via the [Unity Asset Store](https://assetstore.unity.com/packages/tools/integration/xsolla-in-game-store-unity-asset-145141) and [Github repository](https://github.com/xsolla/store-unity-sdk).
