@@ -7,6 +7,7 @@ Store Unity SDK provides the following groups of methods:
   * [Basic registration and authorization](#Basic-Registration-and-Authentication)
   * [Cross authorization](#Cross-authorization)
   * [User’s attributes](#users-attributes)
+  * [Friend System and User Account](#Friend-System-and-User-Account)
 * In-game store methods:
   *  [Catalog formation](#Catalog-Formation)
   *  [Cart operation](#Cart-Operation)
@@ -210,6 +211,386 @@ Set up events processing:
 |:-------------|:-------------|
 |onSuccess<br>**Required**|Callback triggered when the request is successfully processed.|
 |onError<br>**Optional**|Callback triggered when an error occurs during request processing. See the error description for more details.|
+</details>
+
+### Friend System and User Account
+
+<details>
+<summary><strong>Get user’s friends from social provider</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/login-api/methods/users/get-users-friends/): <mark>Get User's Friends</mark>.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|provider|SocialProvider|Name of social provider.|
+|offset|int|Offset.|
+|limit|int|Limit.|
+|withUid|bool|Shows whether the social friends are from your game.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError <br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Update a List of User’s Friends</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/login-api/methods/users/update-users-friends/): <mark>Update User's Friends</mark>.
+
+Use "UpdateUserSocialFriends" method to begin processing to update a list of user’s friends from a social provider.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|provider|SocialProvider|Name of social provider.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError <br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Get Friends of Authenticated User</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-friends/get-friends): <mark>Get Friends</mark>.
+
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|type<br>**Required**|FriendsSearchType|Friends type.|
+|sortType|FriendsSearchResultsSort|Condition for sorting users.|
+|order|FriendsSearchResultsSortOrder|Condition for sorting users.|
+|count|int|Maximum friends.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError <br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Update Friend List of Authenticated User</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-friends/postusersmerelationships): <mark>Update Friends</mark>.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT>|string|JWT from Xsolla Login.|
+|action<br>**Required**|FriendAction|Type of the action.|
+|user<br>**Required**|string|The Xsolla Login user ID to change relationship with.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Link Social Provider</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/social-networks/link-social-network-to-account/): <mark>Link Social Network To Account</mark>.
+
+Call "LinkSocialProvider" method to link the social network, which is used by the player for authentication, to the user account.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|SocialProvider<br>**Required**|SocialProvider|Name of social provider.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Get Linked Social Providers</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/social-networks/get-linked-networks/): <mark>Get Linked Networks</mark>.
+
+Call "GetLinkedSocialProviders" method to get a list of the social networks linked to the user account.
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+
+<details>
+<summary><strong>Get Links for Social Auth</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/social-networks/getusersmeloginurls/): <mark>Get Links for Social Auth</mark>.
+
+Call "GetLinksForSocialAuth" method to get links for authentication via the social networks enabled in Publisher Account > Login settings > Social Networks.
+The links are valid for 10 minutes. You can get the link by this method and add it to your button for authentication via the social network.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|locale|string|Defines localization request localization settings.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Search Users</strong></summary>
+
+Method name in [Documentation](https://go-xsolla-login.doc.srv.loc/login-api/users/search-users-by-nickname"): <mark>Search Users by Nickname</mark>.
+
+Call "SearchUsers" method to search users by nickname in the same Login project as current user.
+
+**NOTE:** User can search only 1 time per second.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|nickname<br>**Required**|int|User's nickname.|
+|offset<br>**Required**|int|Offset.|
+|limit<br>**Required**|int|Limit.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Get Public Info</strong></summary>
+
+Method name in [Documentation](https://go-xsolla-login.doc.srv.loc/login-api/users/get-public-user-profile): <mark>Get public user's profile</mark>.
+
+Call "GetPublicInfo" method to get public user info by user ID.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|user<br>**Required**|string|The Xsolla Login user ID.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Get User Phone Number</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-phone-number/getusersmephone): <mark>Get User Phone Number</mark>.
+
+Call "GetUserPhoneNumber" method to get the [phone number](https://en.wikipedia.org/wiki/National_conventions_for_writing_telephone_numbers) of the authenticated user by JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Change User Phone Number</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-phone-number/postusersmephone): <mark>Update User Phone Number</mark>.
+
+Call "ChangeUserPhoneNumber" method to update the [phone number](https://en.wikipedia.org/wiki/National_conventions_for_writing_telephone_numbers) of the authenticated user by JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|phoneNumber<br>**Required**|string|User's phone number.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError <br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Delete User Phone Number</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-phone-number/deleteusersmephonephonenumber): <mark>Delete User Phone Number</mark>.
+
+Call "DeleteUserPhoneNumber" method to delete the [phone number](https://en.wikipedia.org/wiki/National_conventions_for_writing_telephone_numbers) of the authenticated user by JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|phoneNumber<br>**Required**|string|User's phone number.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional***|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Upload User Picture</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-picture/postusersmepicture): <mark>Upload User Picture</mark>.
+
+Call "UploadUserPicture" method to upload the profile picture of the authenticated user by JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+|pictureData<br>**Required**|byte[]|User profile picture in the binary format.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Delete User Picture</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-picture/deleteusersmepicture): <mark>Delete User Picture</mark>.
+
+Call "DeleteUserPicture" method to delete the profile picture of the authenticated user by JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Check User Age</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/login-api/methods/users/check-users-age): <mark>Check User's Age</mark>.
+
+Call "CheckUserAge" method to checks user’s age for a particular region.
+The age requirements depend on the region. Service determines the user’s location by the IP address.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|dateOfBirth<br>**Required**|string|User's birth date in the YYYY-MM-DD format.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Get User Email</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/user-account-api/user-email/getusersmeemail/): <mark>GetUserEmail</mark>.
+
+Call "GetUserEmail" method to get the email of the authenticated user by JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|token<br>**Required**|string|JWT from Xsolla Login.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Auth with Social Network Access Token</strong></summary>
+
+Method name in Documentation for [JWT](https://developers.xsolla.com/login-api/methods/jwt/auth-via-access-token-of-social-network/) and [OAuth 2.0](https://developers.xsolla.com/login-api/methods/oauth-20/oauth-20-auth-via-access-token-of-social-network/): <mark>[Auth via Access Token of Social Network]</mark>.
+
+Call "AuthWithSocialNetworkAccessToken" method to authenticate the user with the access token using social network credentials.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|accessToken<br>**Required**|string|Parameter oauth_token_secret received from the authorization request. Required for Twitter only.|
+|AccessTokenSecret<br>**Required for Twitter only**|string|Parameter oauth_token_secret received from the authorization request.|
+|providerName<br>**Required**|string|Name of the social network connected to the Login in Publisher Account.|
+|payload<br>**Required**|string|Custom data. The value of the parameter will be returned in the user JWT payload claim.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
+</details>
+
+<details>
+<summary><strong>Auth via Provider Project</strong></summary>
+
+Method name in [Documentation](https://developers.xsolla.com/login-api/methods/oauth-20/authentication-via-provider-project/): <mark>Authentication via Provider Project</mark>.
+
+Call "AuthViaProviderProject" method to exchange the provider JWT by the client JWT.
+
+|Parameter name|Type|Description|
+|:-------------------|:-----|:-------------|
+|accessToken<br>**Required**|string|Parameter oauth_token_secret received from the authorization request. Required for Twitter only.|
+|platformProviderName<br>**Required**|string|Name of the provider project.|
+
+Set up events processing:
+
+|Event name|Description|
+|:-------------|:-------------|
+|onSuccess<br>**Required**|Successful operation callback.|
+|onError<br>**Optional**|Failed operation callback.|
+
 </details>
 
 ## In-Game Store Methods
