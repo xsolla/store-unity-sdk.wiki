@@ -6,7 +6,7 @@ Store Unity SDK provides the following groups of methods:
 * Login methods:
   * [Basic registration and authorization](#Basic-Registration-and-Authentication)
   * [Cross authorization](#Cross-authorization)
-  * [User’s attributes](#User’s-attributes)
+  * [User’s attributes](#users-attributes)
 * In-game store methods:
   *  [Catalog formation](#Catalog-Formation)
   *  [Cart operation](#Cart-Operation)
